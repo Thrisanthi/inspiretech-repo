@@ -1,0 +1,15 @@
+{% extends "portal/admin_base.html" %}
+{% block title %}Trainer Attendance{% endblock %}
+{% block content %}
+<h4 class="mb-3">Trainer Attendance (latest)</h4>
+<table class="table table-striped bg-white">
+  <thead><tr><th>Date</th><th>Trainer</th><th>Present</th></tr></thead>
+  <tbody>
+    {% for r in records %}
+    <tr>
+      <td>{{ r.date }}</td><td>{{ r.trainer }}</td><td>{{ r.present }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'portal/student_base.html' %}
+{% block title %}Materials{% endblock %}
+{% block content %}
+<h4 class="mb-3">Materials</h4>
+<table class="table table-striped bg-white">
+  <thead><tr><th>Title</th><th>Course</th><th>Batch</th><th>File</th></tr></thead>
+  <tbody>
+    {% for m in materials %}
+    <tr>
+      <td>{{ m.title }}</td>
+      <td>{{ m.course }}</td>
+      <td>{{ m.batch|default:'All' }}</td>
+      <td><a href="{{ m.file.url }}" download>Download</a></td>
+    </tr>
+    {% empty %}<tr><td colspan="4">No materials.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

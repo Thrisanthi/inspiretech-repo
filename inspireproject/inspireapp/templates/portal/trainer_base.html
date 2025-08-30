@@ -1,0 +1,11 @@
+{% extends "portal/base.html" %}
+
+{% block sidebar %}
+    <h4 class="p-3">Trainer Panel</h4>
+    <a href="{% url 'trainer_dashboard' %}"><i class="fa fa-home"></i> Dashboard</a>
+    <a href="{% url 'trainer_students' %}"><i class="fa fa-users"></i> Students</a>
+    <a href="{% url 'trainer_tasks' %}"><i class="fa fa-tasks"></i> Tasks</a>
+    <a href="{% url 'trainer_materials' %}"><i class="fa fa-file-alt"></i> Materials</a>
+    <a href="{% url 'trainer_videos' %}"><i class="fa fa-video"></i> Videos</a>
+    <a href="{% url 'trainer_batches' %}"><i class="fa fa-layer-group"></i> Batches</a>
+{% endblock %}

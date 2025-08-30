@@ -1,0 +1,71 @@
+{% extends "portal/admin_base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-3 col-md-6 mb-3">
+    <div class="card card-counter p-3">
+      <h6>Trainers</h6>
+      <h2>{{ counts.trainers }}</h2>
+      <a href="{% url 'admin_trainers' %}">View details</a>
+    </div>
+  </div>
+  <div class="col-lg-3 col-md-6 mb-3">
+    <div class="card card-counter p-3">
+      <h6>Students</h6>
+      <h2>{{ counts.students }}</h2>
+      <a href="{% url 'admin_students' %}">View details</a>
+    </div>
+  </div>
+  <div class="col-lg-3 col-md-6 mb-3">
+    <div class="card card-counter p-3">
+      <h6>Courses</h6>
+      <h2>{{ counts.courses }}</h2>
+      <a href="{% url 'admin_courses' %}">View details</a>
+    </div>
+  </div>
+  <div class="col-lg-3 col-md-6 mb-3">
+    <div class="card card-counter p-3">
+      <h6>Batches</h6>
+      <h2>{{ counts.batches }}</h2>
+      <a href="{% url 'admin_batches' %}">View details</a>
+    </div>
+  </div>
+</div>
+
+<div class="row mt-4">
+  <div class="col-lg-6 mb-3">
+    <div class="card card-counter p-3">
+      <h6>Students per Course</h6>
+      <canvas id="pieChart"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-6 mb-3">
+    <div class="card card-counter p-3">
+      <h6>Students Joined (Monthly, last 6 months)</h6>
+      <canvas id="lineChart"></canvas>
+    </div>
+  </div>
+</div>
+
+<script>
+const pieData = {
+  labels: {{ course_labels|safe }},
+  datasets: [{
+    data: {{ course_counts|safe }},
+    backgroundColor: ['#FF6384','#36A2EB','#FFCE56','#4BC0C0','#9966FF','#FF9F40']
+  }]
+};
+new Chart(document.getElementById('pieChart'), { type: 'pie', data: pieData });
+
+const lineData = {
+  labels: {{ months|safe }},
+  datasets: [{
+    label: 'Students',
+    data: {{ monthly_counts|safe }},
+    borderColor: '#36A2EB',
+    fill: false
+  }]
+};
+new Chart(document.getElementById('lineChart'), { type: 'line', data: lineData });
+</script>
+{% endblock %}

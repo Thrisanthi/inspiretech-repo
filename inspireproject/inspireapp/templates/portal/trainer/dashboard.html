@@ -1,0 +1,21 @@
+{% extends 'portal/trainer_base.html' %}
+{% load custom_filters %}
+{% block title %}Trainer Dashboard{% endblock %}
+{% block content %}
+<h4 class="mb-3">My Batches</h4>
+<div class="row">
+  {% for info in batch_info %}
+  <div class="col-md-6 mb-3">
+    <div class="card card-counter p-3">
+      <h5>{{ info.batch.name }} ({{ info.batch.course.name }})</h5>
+      <p class="mb-1">Students: {{ info.count }}</p>
+      <ul class="mb-2">
+        {% for s in info.students %}
+        <li>{{ s.get_full_name|default:s.username }} — Progress: {{ progress|get_item:s.id|floatformat:0 }}%</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  {% empty %}<p>No batches assigned.</p>{% endfor %}
+</div>
+{% endblock %}

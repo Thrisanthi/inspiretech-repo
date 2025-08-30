@@ -1,0 +1,14 @@
+{% extends "portal/base.html" %}
+
+{% block sidebar %}
+    <h4 class="p-3">Admin Panel</h4>
+    <a href="{% url 'admin_dashboard' %}"><i class="fa fa-home"></i> Dashboard</a>
+    <a href="{% url 'admin_trainers' %}"><i class="fa fa-chalkboard-teacher"></i> Trainers</a>
+    <a href="{% url 'admin_students' %}"><i class="fa fa-user-graduate"></i> Students</a>
+    <a href="{% url 'admin_courses' %}"><i class="fa fa-book"></i> Courses</a>
+    <a href="{% url 'admin_batches' %}"><i class="fa fa-layer-group"></i> Batches</a>
+    <a href="{% url 'admin_trainer_attendance' %}"><i class="fa fa-calendar-check"></i> Trainer Attendance</a>
+    <a href="{% url 'admin_student_attendance' %}"><i class="fa fa-calendar-day"></i> Student Attendance</a>
+    <a href="{% url 'admin_about' %}"><i class="fa fa-info-circle"></i> About</a>
+    <a href="{% url 'admin_settings' %}"><i class="fa fa-cog"></i> Settings</a>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "portal/base.html" %}
+
+{% block sidebar %}
+    <h4 class="p-3">Student Panel</h4>
+    <a href="{% url 'student_dashboard' %}"><i class="fa fa-home"></i> Dashboard</a>
+    <a href="{% url 'student_tasks' %}"><i class="fa fa-tasks"></i> Tasks</a>
+    <a href="{% url 'student_materials' %}"><i class="fa fa-file-alt"></i> Materials</a>
+    <a href="{% url 'student_videos' %}"><i class="fa fa-video"></i> Videos</a>
+{% endblock %}

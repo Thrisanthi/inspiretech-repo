@@ -1,0 +1,24 @@
+{% extends "portal/admin_base.html" %}
+{% block title %}Trainers{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4>Trainers</h4>
+  <a class="btn btn-primary" href="{% url 'admin_add_trainer' %}">Add Trainer</a>
+</div>
+<div class="row">
+  {% for t in trainers %}
+  <div class="col-md-4 mb-3">
+    <div class="card card-counter p-3">
+      <h5>{{ t.get_full_name|default:t.username }}</h5>
+      <p class="mb-1">{{ t.email }}</p>
+      <div class="d-flex gap-2">
+        <a class="btn btn-sm btn-outline-secondary" href="{% url 'admin_edit_trainer' t.id %}">Edit</a>
+        <a class="btn btn-sm btn-outline-danger" href="{% url 'admin_delete_trainer' t.id %}">Delete</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No trainers yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

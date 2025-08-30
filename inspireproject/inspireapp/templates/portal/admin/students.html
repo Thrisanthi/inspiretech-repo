@@ -1,0 +1,25 @@
+{% extends "portal/admin_base.html" %}
+{% block title %}Students{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4>Students</h4>
+  <a class="btn btn-primary" href="{% url 'admin_add_student' %}">Add Student</a>
+</div>
+<div class="row">
+  {% for s in students %}
+  <div class="col-md-4 mb-3">
+    <div class="card card-counter p-3">
+      <h5>{{ s.get_full_name|default:s.username }}</h5>
+      <p class="mb-1">{{ s.email }}</p>
+      <p class="mb-1"><strong>Batch:</strong> {{ s.student_profile.batch|default:"-" }}</p>
+      <div class="d-flex gap-2">
+        <a class="btn btn-sm btn-outline-secondary" href="{% url 'admin_edit_student' s.id %}">Edit</a>
+        <a class="btn btn-sm btn-outline-danger" href="{% url 'admin_delete_student' s.id %}">Delete</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No students yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

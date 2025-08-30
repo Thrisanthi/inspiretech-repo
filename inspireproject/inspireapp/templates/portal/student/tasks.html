@@ -1,0 +1,24 @@
+{% extends 'portal/student_base.html' %}
+{% block title %}My Tasks{% endblock %}
+{% block content %}
+<h4 class="mb-3">Tasks</h4>
+<table class="table table-striped bg-white">
+  <thead><tr><th>Title</th><th>Course</th><th>Due</th><th>Status</th><th>Action</th></tr></thead>
+  <tbody>
+    {% for t in tasks %}
+    <tr>
+      <td>{{ t.title }}</td>
+      <td>{{ t.course }}</td>
+      <td>{{ t.due_date|default:'-' }}</td>
+      {% if t.id in submitted_ids %}
+        <td>Submitted</td>
+        <td><a class="btn btn-sm btn-outline-secondary" href="{% url 'student_submit_task' t.id %}">Update</a></td>
+      {% else %}
+        <td>Pending</td>
+        <td><a class="btn btn-sm btn-primary" href="{% url 'student_submit_task' t.id %}">Submit</a></td>
+      {% endif %}
+    </tr>
+    {% empty %}<tr><td colspan="5">No tasks.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}
